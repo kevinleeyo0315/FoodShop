@@ -1,0 +1,49 @@
+/* 全站主題：沿用 work202609UI 的暖色餐廳風格。 */
+:root{font-family:Inter,"Microsoft JhengHei",Arial,sans-serif;color:#2a211b;background:#f8f4ef}*{box-sizing:border-box}body{margin:0;background:#f8f4ef;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.55}a{color:#4c4038;text-decoration:none}.container{width:min(1180px,calc(100% - 40px));margin:0 auto}
+/* 上方導覽列。 */
+.page-header{position:sticky;top:0;z-index:5;margin-bottom:32px;background:#fff;border-bottom:1px solid #eadfd5}.header-row{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.header-row h1{margin:0;font-size:24px;color:#7a3f20}.nav-links{display:flex;align-items:center;flex-wrap:wrap;gap:18px}.nav-links a:hover{color:#a95728}.nav-links button{border:0;background:none;color:#4c4038;padding:0}
+/* 首頁與商品卡片。 */
+.hero{padding:48px;border-radius:24px;background:linear-gradient(135deg,#fff5ea,#ead6c2);margin-bottom:24px}.hero p{margin:0;letter-spacing:2px;color:#a95728;font-weight:700}.hero h1{font-size:44px;margin:8px 0}.category-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}.category-tabs button{border:1px solid #dcc7b7;background:#fff;padding:10px 18px;border-radius:999px}.category-tabs .active{background:#7a3f20;color:#fff}.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}.product-card{overflow:hidden;background:#fff;border-radius:18px;box-shadow:0 8px 28px #5b463314}.product-card img{width:100%;height:190px;object-fit:cover;background:#eee}.product-body{padding:18px}.product-body p{color:#74675f;min-height:48px}.category-pill{font-size:12px;color:#a95728}.product-footer{display:flex;justify-content:space-between;align-items:center;gap:12px}.product-footer button,.page-actions button,.form-grid button,.pdf-actions button{border:0;background:#a95728;color:#fff;padding:10px 16px;border-radius:10px}.toast{position:fixed;right:28px;top:92px;background:#2f6b4f;color:#fff;padding:12px 18px;border-radius:10px;z-index:8}
+/* 共用面板、訊息與表單。 */
+h2{margin-top:0;color:#5a3827}.form-panel,.detail-section{background:#fff;border-radius:18px;padding:26px;box-shadow:0 8px 28px #5b463314}.form-panel{max-width:540px;margin:0 auto}.form-grid{display:grid;gap:16px}.form-grid label{display:grid;gap:6px;font-weight:700}.form-grid input,.form-grid select,.filter-bar input{width:100%;padding:11px;border:1px solid #d8ccc2;border-radius:8px;background:#fff}.form-grid button{justify-self:end;min-width:100px}.message,.download-success{padding:11px 14px;border-radius:9px;background:#fff;border:1px solid #d8ccc2}.download-success{color:#207544;border-color:#9ac9aa;background:#f3fbf5}
+/* 查詢、表格及訂單明細。 */
+.section-heading,.filter-bar,.pdf-actions,.page-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.section-heading{justify-content:space-between}.filter-bar{margin:18px 0}.filter-bar label{display:grid;gap:6px}.table-wrapper{width:100%;overflow-x:auto;background:#fff;border-radius:14px;box-shadow:0 8px 28px #5b463310}table{width:100%;border-collapse:collapse}th,td{padding:13px 14px;text-align:left;vertical-align:middle;border-bottom:1px solid #eee3da}th{background:#fff5ea;color:#5a3827;white-space:nowrap}tr:last-child td{border-bottom:0}tbody tr:hover{background:#fffaf6}td button,.actions button{padding:7px 11px;border:1px solid #d9c8bb;border-radius:8px;background:#fff;color:#7a3f20}.number{text-align:right;white-space:nowrap}.actions{display:flex;flex-wrap:wrap;gap:7px}.page-actions{justify-content:flex-end;margin:18px 0 28px}.detail-section{margin-top:28px}.pdf-actions{margin:18px 0}.page-summary{color:#74675f}
+/* 前端分頁按鈕。 */
+.order-pagination{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:24px 0}.order-pagination button{min-width:42px;padding:8px 12px;border:1px solid #dcc7b7;border-radius:8px;background:#fff}.order-pagination button.active{color:#fff;background:#7a3f20}
+@media(max-width:700px){.header-row,.section-heading{align-items:flex-start;flex-direction:column}.header-row{padding:16px 0}.hero{padding:28px}.hero h1{font-size:34px}.container{width:min(100% - 24px,1180px)}th,td{padding:10px}}
+
+/* ===== 參考 work202606(2) 的商品首頁 UI ===== */
+.topbar{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;min-height:74px;padding:0 5.5vw;background:#fff;border-bottom:1px solid #eadfd5}
+.brand{font-size:25px;font-weight:800;color:#7a3f20}
+.topbar nav{display:flex;align-items:center;gap:25px}
+.topbar nav a,.link-button{border:0;background:none;color:#2a211b;font-size:17px}
+.topbar nav a:first-child{color:#a94f1c;font-weight:800}
+.badge{display:inline-grid;place-items:center;min-width:31px;height:31px;margin-left:3px;padding:0 7px;border-radius:999px;background:#b45622;color:#fff;font-weight:800}
+.page-shell{max-width:1480px;margin:auto;padding:0 24px 34px}
+.products-page .hero{padding:28px 58px 64px;border-radius:0 0 26px 26px;background:linear-gradient(115deg,#fff5ea,#ead6c2);margin:0 0 30px}
+.products-page .hero h1{font-size:48px;margin:18px 0 0}
+.product-tools{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+.product-search{display:grid;grid-template-columns:auto 220px;align-items:center;gap:9px;color:#765c4d}
+.product-search input{padding:10px 12px;border:1px solid #dcc7b7;border-radius:999px;background:#fff}
+.products-page .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.products-page .product-card img{display:block;width:100%;height:238px;object-fit:cover;background:#eadfd5}
+.products-page .product-body{padding:22px;display:flex;min-height:285px;flex-direction:column}
+.products-page .product-body h3{font-size:20px;margin:22px 0 12px}
+.products-page .product-body p{color:#74675f;min-height:54px;margin:0 0 20px}
+.products-page .product-footer{margin-top:auto}
+.products-page .product-footer strong{font-size:19px}
+@media(max-width:1150px){.products-page .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.topbar{align-items:flex-start;flex-direction:column;padding:14px 20px}.topbar nav{flex-wrap:wrap;gap:14px}.page-shell{padding:0 14px 28px}.product-tools{flex-direction:column}.products-page .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.products-page .hero{border-radius:0 0 20px 20px}}
+@media(max-width:560px){.products-page .product-grid{grid-template-columns:1fr}.product-search{grid-template-columns:1fr;width:100%}.products-page .product-card img{height:220px}}
+.admin-thumb{display:block;width:80px;height:58px;object-fit:cover;border-radius:6px;background:#eee}
+
+/* 訂單明細緊接在被點選的訂單下一列展開。 */
+.inline-detail-row>td{padding:0;background:#fcf8f4}.inline-order-detail{margin:0;padding:20px 28px;border:1px solid #ead8cb;border-radius:0 0 14px 14px}.inline-order-detail table{box-shadow:none}.inline-order-detail th{background:transparent}.order-total{text-align:right;margin:20px 12px 0;font-size:18px}
+
+/* 管理者商品管理：參考指定畫面的寬表單與三欄商品卡片。 */
+.admin-products-page h2{font-size:40px;color:#201913;margin:8px 0 20px}.admin-product-search{width:278px;padding:10px 12px;margin-bottom:30px;border:1px solid #9d938b;font-size:18px}.admin-product-form{display:grid;gap:22px;margin-bottom:38px;padding:28px;border:1px solid #edcfbc;border-radius:22px;background:#fffaf6}.admin-product-form h3{font-size:28px;margin:20px 0}.admin-product-form label{display:grid;gap:8px;font-size:19px;font-weight:700;color:#52260e}.admin-form-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.admin-product-form input,.admin-product-form select,.admin-product-form textarea{width:100%;padding:14px 16px;border:1px solid #e3bfa9;border-radius:12px;background:#fff;font-size:18px}.admin-product-form textarea{resize:vertical}.admin-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.admin-product-card{overflow:hidden;border:1px solid #ecd1c0;border-radius:20px;background:#fff}.admin-product-card>img{display:block;width:100%;height:300px;object-fit:cover;background:#eee}.admin-product-card-body{display:flex;flex-direction:column;gap:10px;min-height:220px;padding:22px;background:#fff}.admin-product-card-body span{color:#b35a28}.admin-product-card-body h3{margin:6px 0;font-size:22px}.admin-product-card-body p{margin:0;color:#6c5d54;min-height:48px}.admin-product-card-body strong{font-size:21px}.admin-product-card-body .actions{margin-top:auto}.admin-product-card-body .actions button{padding:10px 22px;border-color:#d75b3d;font-size:17px}
+@media(max-width:950px){.admin-form-three,.admin-product-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.admin-form-three,.admin-product-grid{grid-template-columns:1fr}.admin-product-card>img{height:250px}.admin-products-page h2{font-size:32px}}
+
+/* TXT 會員匯入共用面板。 */
+.import-panel{max-width:900px;margin:28px auto;padding:26px;border:1px solid #ead0bf;border-radius:18px;background:#fffaf6}.import-panel pre{overflow:auto;padding:16px;border-radius:10px;background:#2b2521;color:#fff;white-space:pre-wrap}.import-form{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.import-form input{flex:1;min-width:260px;padding:12px;border:1px solid #d8ccc2;border-radius:8px;background:#fff}.import-form button{border:0;border-radius:10px;padding:11px 18px;background:#a95728;color:#fff}

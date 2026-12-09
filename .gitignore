@@ -1,0 +1,20 @@
+# 編譯結果與套件
+**/target/
+**/node_modules/
+**/dist/
+*.class
+*.log
+
+# 私人設定與金鑰
+application-local.properties
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 編輯器與系統檔
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
