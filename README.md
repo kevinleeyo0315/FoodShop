@@ -27,7 +27,10 @@
 - `backend_FoodShop_0915`：Spring Boot 後端
 - `frontend_FoodShop_0915`：React 前端
 
-- FoodShop/
+## 結構圖
+
+```text
+FoodShop/
 ├── README.md
 ├── .gitignore
 ├── backend_FoodShop_0915/
@@ -42,13 +45,14 @@
 │       │   ├── repository/    # JPA Repository
 │       │   ├── entity/        # 資料實體
 │       │   └── security/      # JWT 驗證相關程式
-│       └── resources/         # 設定、Mapper XML 與其他資源
+│       └── resources/         # 設定及 Mapper XML
 └── frontend_FoodShop_0915/
     ├── package.json
     └── src/
-        ├── pages/            # 頁面
-        ├── components/       # 共用元件
-        └── services/         # API 呼叫
+        ├── pages/             # 頁面
+        ├── components/        # 共用元件
+        └── services/          # API 呼叫
+```
 
   環境需求
 - JDK 21、Maven
