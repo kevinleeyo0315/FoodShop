@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" 
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports 
+	http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" 
+	name="OrderItemReport" pageWidth="595" pageHeight="842" columnWidth="555" 
+	leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" 
+	whenNoDataType="AllSectionsNoDetail">
+	
+    <style name="Chinese" isDefault="true" fontName="OrderChinese" fontSize="11" forecolor="#000000"/>
+    <parameter name="ReportTitle" class="java.lang.String"/>
+    <parameter name="EmptyMessage" class="java.lang.String"/>
+    <field name="order_id" class="java.lang.Long"/>
+    <field name="name" class="java.lang.String"/>
+    <field name="order_time" class="java.lang.String"/>
+    <field name="order_item" class="java.lang.String"/>
+    <title><band height="70">
+        <textField><reportElement x="0" y="15" width="555" height="35"/><textElement textAlignment="Center" verticalAlignment="Middle"><font size="22" isBold="true"/></textElement><textFieldExpression><![CDATA[$P{ReportTitle}]]></textFieldExpression></textField>
+    </band></title>
+    <columnHeader><band height="35">
+        <staticText><reportElement x="0" y="0" width="65" height="30"/><textElement textAlignment="Center" verticalAlignment="Middle"><font size="12" isBold="true"/></textElement><text><![CDATA[訂單編號]]></text></staticText>
+        <staticText><reportElement x="65" y="0" width="90" height="30"/><textElement textAlignment="Center" verticalAlignment="Middle"><font size="12" isBold="true"/></textElement><text><![CDATA[客戶名稱]]></text></staticText>
+        <staticText><reportElement x="155" y="0" width="135" height="30"/><textElement textAlignment="Center" verticalAlignment="Middle"><font size="12" isBold="true"/></textElement><text><![CDATA[訂單時間]]></text></staticText>
+        <staticText><reportElement x="290" y="0" width="265" height="30"/><textElement textAlignment="Center" verticalAlignment="Middle"><font size="12" isBold="true"/></textElement><text><![CDATA[商品明細]]></text></staticText>
+    </band></columnHeader>
+    <detail><band height="42" splitType="Stretch">
+        <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="3" y="5" width="59" height="32"/><textElement textAlignment="Center" verticalAlignment="Top"/><textFieldExpression><![CDATA[$F{order_id}]]></textFieldExpression></textField>
+        <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="68" y="5" width="84" height="32"/><textElement textAlignment="Center" verticalAlignment="Top"/><textFieldExpression><![CDATA[$F{name}]]></textFieldExpression></textField>
+        <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="158" y="5" width="129" height="32"/><textElement textAlignment="Center" verticalAlignment="Top"/><textFieldExpression><![CDATA[$F{order_time}]]></textFieldExpression></textField>
+        <textField textAdjust="StretchHeight" isBlankWhenNull="true"><reportElement x="293" y="5" width="259" height="32"/><textElement textAlignment="Center" verticalAlignment="Top"/><textFieldExpression><![CDATA[$F{order_item}]]></textFieldExpression></textField>
+    </band></detail>
+    <pageFooter><band height="25"><textField><reportElement x="0" y="5" width="555" height="20"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA["第 " + $V{PAGE_NUMBER} + " 頁"]]></textFieldExpression></textField></band></pageFooter>
+    <summary><band height="25"><textField><reportElement x="0" y="0" width="555" height="25"/><textElement textAlignment="Center"/><textFieldExpression><![CDATA[$P{EmptyMessage}]]></textFieldExpression></textField></band></summary>
+</jasperReport>

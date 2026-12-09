@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.demo.mapper.OrderMyBatisMapper">
+
+    <!-- 資料庫欄位對應 Order 的 Java 屬性。 -->
+    <resultMap id="orderResultMap"
+               type="com.demo.entity.Order">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="order_time" property="orderTime"/>
+        <result column="total_price" property="totalPrice"/>
+        <result column="status" property="status"/>
+    </resultMap>
+
+    <!-- 查詢全部訂單，供報表使用。 -->
+    <select id="findAll" resultMap="orderResultMap">
+        SELECT id, user_id, order_time, total_price, status
+        FROM orders
+        ORDER BY id ASC
+    </select>
+
+    <!-- 依訂單編號查詢。 -->
+    <select id="findById" resultMap="orderResultMap">
+        SELECT id, user_id, order_time, total_price, status
+        FROM orders
+        WHERE id = #{id}
+    </select>
+
+    <!-- 計算訂單總數。 -->
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM orders
+    </select>
+	
+	<!-- 依訂單 ID 與使用者 ID 查詢一筆訂單 -->
+	<select id="findByIdAndUserId"
+        resultType="com.demo.entity.Order">
+    SELECT
+        id,
+        user_id AS userId,
+        total_price AS totalPrice,
+        status,
+        order_time AS orderTime
+    FROM orders
+    WHERE id = #{orderId}
+	      AND user_id = #{userId}
+	</select>
+
+    <!-- 全部訂單依時間升冪排列；時間相同時依訂單編號升冪。 -->
+    <select id="findAllByOrderByOrderTimeAsc"
+            resultMap="orderResultMap">
+        SELECT id, user_id, order_time, total_price, status
+        FROM orders
+        ORDER BY order_time ASC, id ASC
+    </select>
+
+    <!-- 指定客戶的訂單，最舊的排前面。 -->
+    <select id="findByUserIdOrderByOrderTimeAsc"
+            resultMap="orderResultMap">
+        SELECT id, user_id, order_time, total_price, status
+        FROM orders
+        WHERE user_id = #{userId}
+        ORDER BY order_time ASC, id ASC
+    </select>
+
+    <!-- 查詢指定客戶的全部訂單。 -->
+    <select id="findByUserId" resultMap="orderResultMap">
+        SELECT id, user_id, order_time, total_price, status
+        FROM orders
+        WHERE user_id = #{userId}
+        ORDER BY id ASC
+    </select>
+
+    <!--
+      管理者後端分頁：Controller 的 page 先換算成 offset，再傳到這裡。
+      JOIN user 是為了讓 keyword 也能搜尋會員帳號與姓名。
+      LIMIT 只取一頁，資料量大時不必把全部訂單傳到 React。
+    -->
+    <select id="findAdminPage" resultMap="orderResultMap">
+        SELECT o.id, o.user_id, o.order_time, o.total_price, o.status
+        FROM orders o
+        LEFT JOIN `user` u ON u.id = o.user_id
+        WHERE (#{keyword} = ''
+            OR CAST(o.id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+            OR o.status LIKE CONCAT('%', #{keyword}, '%')
+            OR u.username LIKE CONCAT('%', #{keyword}, '%')
+            OR u.name LIKE CONCAT('%', #{keyword}, '%'))
+        ORDER BY o.order_time DESC, o.id DESC
+        LIMIT #{size} OFFSET #{offset}
+    </select>
+
+    <!-- 與 findAdminPage 使用相同搜尋條件，專門計算符合條件的總筆數。 -->
+    <select id="countAdminPage" resultType="long">
+        SELECT COUNT(*)
+        FROM orders o
+        LEFT JOIN `user` u ON u.id = o.user_id
+        WHERE (#{keyword} = ''
+            OR CAST(o.id AS CHAR) LIKE CONCAT('%', #{keyword}, '%')
+            OR o.status LIKE CONCAT('%', #{keyword}, '%')
+            OR u.username LIKE CONCAT('%', #{keyword}, '%')
+            OR u.name LIKE CONCAT('%', #{keyword}, '%'))
+    </select>
+
+    <!-- 新增訂單，將自動產生的編號回填至 Order.id。 -->
+    <insert id="insert"
+            parameterType="com.demo.entity.Order"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO orders (
+            user_id,
+            order_time,
+            total_price,
+            status
+        )
+        VALUES (
+            #{userId},
+            #{orderTime},
+            #{totalPrice},
+            #{status}
+        )
+    </insert>
+
+    <!-- 修改訂單。 -->
+    <update id="update"
+            parameterType="com.demo.entity.Order">
+        UPDATE orders
+        SET user_id = #{userId},
+            order_time = #{orderTime},
+            total_price = #{totalPrice},
+            status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 刪除指定訂單。 -->
+    <delete id="deleteById">
+        DELETE FROM orders
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

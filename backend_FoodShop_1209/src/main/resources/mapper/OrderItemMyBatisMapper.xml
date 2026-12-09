@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.demo.mapper.OrderItemMyBatisMapper">
+
+    <!-- 資料庫欄位對應 OrderItem 的 Java 屬性。 -->
+    <resultMap id="orderItemResultMap"
+               type="com.demo.entity.OrderItem">
+        <id column="id" property="id"/>
+        <result column="order_id" property="orderId"/>
+        <result column="product_id" property="productId"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_price" property="productPrice"/>
+        <result column="quantity" property="quantity"/>
+    </resultMap>
+
+    <!-- 查詢全部商品明細，供報表使用。 -->
+    <select id="findAll" resultMap="orderItemResultMap">
+        SELECT
+            id,
+            order_id,
+            product_id,
+            product_name,
+            product_price,
+            quantity
+        FROM order_item
+        ORDER BY id ASC
+    </select>
+	
+	<select id="findByUserIdOrderByOrderTimeAsc"
+        parameterType="long"
+        resultType="com.demo.entity.Order">
+    	SELECT
+       	 	id,
+        	user_id,
+        	total_price,
+        	status,
+        	order_time
+    	FROM orders
+    	WHERE user_id = #{userId}
+    	ORDER BY order_time ASC
+	</select>
+    <!-- 依明細自身的編號查詢。 -->
+    <select id="findById" resultMap="orderItemResultMap">
+        SELECT
+            id,
+            order_id,
+            product_id,
+            product_name,
+            product_price,
+            quantity
+        FROM order_item
+        WHERE id = #{id}
+    </select>
+
+    <!-- 計算商品明細總筆數。 -->
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM order_item
+    </select>
+
+    <!-- 查詢某一筆訂單內的所有商品明細。 -->
+    <select id="findByOrderId" resultMap="orderItemResultMap">
+        SELECT
+            id,
+            order_id,
+            product_id,
+            product_name,
+            product_price,
+            quantity
+        FROM order_item
+        WHERE order_id = #{orderId}
+        ORDER BY id ASC
+    </select>
+
+    <!-- 新增商品明細，並回填自動產生的明細編號。 -->
+    <insert id="insert"
+            parameterType="com.demo.entity.OrderItem"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO order_item (
+            order_id,
+            product_id,
+            product_name,
+            product_price,
+            quantity
+        )
+        VALUES (
+            #{orderId},
+            #{productId},
+            #{productName},
+            #{productPrice},
+            #{quantity}
+        )
+    </insert>
+
+    <!-- 修改商品明細。 -->
+    <update id="update"
+            parameterType="com.demo.entity.OrderItem">
+        UPDATE order_item
+        SET order_id = #{orderId},
+            product_id = #{productId},
+            product_name = #{productName},
+            product_price = #{productPrice},
+            quantity = #{quantity}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 刪除指定商品明細。 -->
+    <delete id="deleteById">
+        DELETE FROM order_item
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 必須對應 Java Mapper 介面的完整名稱。 -->
+<mapper namespace="com.demo.mapper.UserMyBatisMapper">
+
+    <!-- 查詢全部客戶，提供初始化程式及報表使用。 -->
+    <select id="findAll"
+            resultType="com.demo.entity.User">
+        SELECT
+            id,
+            username,
+            password,
+            name,
+            address,
+            phone,
+            `role`
+        FROM `user`
+        ORDER BY id ASC
+    </select>
+
+    <!-- 根據客戶編號查詢一筆資料。 -->
+    <select id="findById"
+            resultType="com.demo.entity.User">
+        SELECT
+            id,
+            username,
+            password,
+            name,
+            address,
+            phone,
+            `role`
+        FROM `user`
+        WHERE id = #{id}
+    </select>
+
+    <!-- 計算客戶總筆數。 -->
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM `user`
+    </select>
+
+    <!-- 根據登入帳號查詢客戶。 -->
+    <select id="findByUsername"
+            resultType="com.demo.entity.User">
+        SELECT
+            id,
+            username,
+            password,
+            name,
+            address,
+            phone,
+            `role`
+        FROM `user`
+        WHERE username = #{username}
+    </select>
+
+    <!-- 判斷登入帳號是否已存在。 -->
+    <select id="existsByUsername" resultType="boolean">
+        SELECT COUNT(*) > 0
+        FROM `user`
+        WHERE username = #{username}
+    </select>
+
+    <!-- 新增客戶，並將資料庫產生的 id 回填至 User 物件。 -->
+    <insert id="insert"
+            parameterType="com.demo.entity.User"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO `user` (
+            username,
+            password,
+            name,
+            address,
+            phone,
+            `role`
+        )
+        VALUES (
+            #{username},
+            #{password},
+            #{name},
+            #{address},
+            #{phone},
+            #{role}
+        )
+    </insert>
+
+    <!-- 依客戶編號修改資料。 -->
+    <update id="update"
+            parameterType="com.demo.entity.User">
+        UPDATE `user`
+        SET
+            username = #{username},
+            password = #{password},
+            name = #{name},
+            address = #{address},
+            phone = #{phone},
+            `role` = #{role}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 依客戶編號刪除資料。 -->
+    <delete id="deleteById">
+        DELETE FROM `user`
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

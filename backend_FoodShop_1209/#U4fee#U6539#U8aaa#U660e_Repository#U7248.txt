@@ -1,0 +1,26 @@
+本次修改重點：
+1. 將原本 JDBC DAO CRUD 改為 Spring Data JPA Repository。
+2. 新增 repository 套件：
+   - ProductRepository
+   - UserRepository
+   - OrderRepository
+   - OrderItemRepository
+3. Repository 都使用 @Repository 並繼承 JpaRepository。
+4. Product / User / Order / OrderItem 改為 JPA @Entity。
+5. FoodOrderApplication implements CommandLineRunner。
+6. 使用：
+   @Override
+   public void run(String... args) throws Exception {
+       if (productRepository.count() == 0) {
+           productRepository.saveAll(...);
+       }
+   }
+   在 Java 程式內直接建立預設餐點資料。
+7. application.properties 使用 ddl-auto=update，自動建立/更新資料表。
+8. OrderService 使用 @Transactional 建立訂單與明細。
+9. 原 JDBC DAO 移到 legacy-jdbc-dao/，保留給學習比較，但不參與編譯。
+
+注意：
+- MySQL 帳號及密碼請依根目錄 README 在本機設定，勿上傳真實密碼。
+- 若你的 MySQL 密碼不同，修改 src/main/resources/application.properties。
+- 此執行環境沒有 Maven 指令，因此無法在這裡直接執行 mvn package；已完成程式碼與專案結構修改。

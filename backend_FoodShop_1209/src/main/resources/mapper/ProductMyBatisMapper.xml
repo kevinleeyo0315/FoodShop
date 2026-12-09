@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.demo.mapper.ProductMyBatisMapper">
+
+    <!-- 將資料庫欄位對應到 Product 物件的屬性。 -->
+    <resultMap id="productResultMap"
+               type="com.demo.entity.Product">
+        <id column="id" property="id"/>
+        <result column="category" property="category"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="price" property="price"/>
+        <result column="image" property="image"/>
+    </resultMap>
+
+    <!-- 查詢全部商品，依商品編號升冪排列。 -->
+    <select id="findAll" resultMap="productResultMap">
+        SELECT
+            id,
+            category,
+            name,
+            description,
+            price,
+            image
+        FROM product
+        ORDER BY id ASC
+    </select>
+
+    <!-- 根據商品編號查詢單一商品。 -->
+    <select id="findById" resultMap="productResultMap">
+        SELECT
+            id,
+            category,
+            name,
+            description,
+            price,
+            image
+        FROM product
+        WHERE id = #{id}
+    </select>
+
+    <!-- 計算商品總筆數。 -->
+    <select id="count" resultType="long">
+        SELECT COUNT(*)
+        FROM product
+    </select>
+
+    <!-- 根據類別查詢商品，依商品編號升冪排列。 -->
+    <select id="findByCategoryOrderByIdAsc"
+            resultMap="productResultMap">
+        SELECT
+            id,
+            category,
+            name,
+            description,
+            price,
+            image
+        FROM product
+        WHERE category = #{category}
+        ORDER BY id ASC
+    </select>
+
+    <select id="existsByName" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM product WHERE LOWER(name) = LOWER(#{name})
+    </select>
+
+    <select id="existsByNameAndIdNot" resultType="boolean">
+        SELECT COUNT(*) > 0 FROM product
+        WHERE LOWER(name) = LOWER(#{name}) AND id != #{id}
+    </select>
+
+    <!-- 新增商品，將資料庫產生的編號回填至 Product.id。 -->
+    <insert id="insert"
+            parameterType="com.demo.entity.Product"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO product (
+            category,
+            name,
+            description,
+            price,
+            image
+        )
+        VALUES (
+            #{category},
+            #{name},
+            #{description},
+            #{price},
+            #{image}
+        )
+    </insert>
+
+    <!-- 根據商品編號修改商品資料。 -->
+    <update id="update"
+            parameterType="com.demo.entity.Product">
+        UPDATE product
+        SET category = #{category},
+            name = #{name},
+            description = #{description},
+            price = #{price},
+            image = #{image}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根據商品編號刪除商品。 -->
+    <delete id="deleteById">
+        DELETE FROM product
+        WHERE id = #{id}
+    </delete>
+
+</mapper>
